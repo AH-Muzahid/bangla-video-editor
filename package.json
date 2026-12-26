@@ -1,0 +1,22 @@
+{
+  "name": "bangla-video-editor",
+  "version": "1.0.0",
+  "description": "AI-powered Bengali Minimal Video Editor with Remotion, B-Roll/Reference pipeline, and DiGo-style Feedback UI",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:draft": "remotion render src/index.ts BanglaReel renders/v1_draft.mp4 --scale=0.45",
+    "render:final": "remotion render src/index.ts BanglaReel renders/final_1080p.mp4",
+    "feedback": "node feedback-ui/server.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "express": "^4.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

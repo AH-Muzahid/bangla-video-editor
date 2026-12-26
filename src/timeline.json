@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Bangla AI Video Editor v2",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationInSeconds": 12
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "refId": "ref_01_hook",
+      "theme": "dark-glass",
+      "start": 0,
+      "end": 3,
+      "badge": "AI এডিটিং স্কিল",
+      "title": "নিজেই বানান *বাংলা রিলস* এডিটর!",
+      "subtitle": "কোনো প্রিমিয়াম প্লাগইন ছাড়াই",
+      "transition": "flash",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "scene_02",
+      "refId": "ref_02_blue_card",
+      "theme": "royal-blue",
+      "start": 3,
+      "end": 6,
+      "icons": ["flashlight", "smartphone"],
+      "title": "এক হাতে মোবাইল, আরেক হাতে *ফ্ল্যাশলাইট*",
+      "subtitle": "অটোমেটেড আইকন ও কার্ড",
+      "transition": "flash",
+      "sfx": "pop"
+    },
+    {
+      "id": "scene_03",
+      "refId": "ref_06_stat_highlight",
+      "theme": "emerald",
+      "start": 6,
+      "end": 9,
+      "statValue": "১০x",
+      "statLabel": "*দ্রুত* ভিডিও এডিটিং ও রিভিশন",
+      "transition": "none",
+      "sfx": "flash"
+    },
+    {
+      "id": "scene_04",
+      "refId": "ref_10_cta",
+      "theme": "minimal-black",
+      "start": 9,
+      "end": 12,
+      "title": "আজই আপনার *প্রথম স্টাইল* বানান",
+      "subtitle": "DiGo-Style Feedback UI সহ",
+      "transition": "flash",
+      "sfx": "pop"
+    }
+  ],
+  "captions": [
+    { "word": "নিজেই", "start": 0.2, "end": 0.8 },
+    { "word": "বানান", "start": 0.8, "end": 1.4 },
+    { "word": "বাংলা", "start": 1.4, "end": 2.0 },
+    { "word": "রিলস", "start": 2.0, "end": 2.5 },
+    { "word": "এডিটর", "start": 2.5, "end": 3.0 },
+    { "word": "এক", "start": 3.2, "end": 3.6 },
+    { "word": "হাতে", "start": 3.6, "end": 4.1 },
+    { "word": "মোবাইল", "start": 4.1, "end": 4.8 },
+    { "word": "আরেক", "start": 4.8, "end": 5.3 },
+    { "word": "হাতে", "start": 5.3, "end": 5.6 },
+    { "word": "ফ্ল্যাশলাইট", "start": 5.6, "end": 6.0 },
+    { "word": "দশ", "start": 6.2, "end": 6.7 },
+    { "word": "গুণ", "start": 6.7, "end": 7.2 },
+    { "word": "দ্রুত", "start": 7.2, "end": 7.9 },
+    { "word": "এডিটিং", "start": 7.9, "end": 8.9 },
+    { "word": "আজই", "start": 9.2, "end": 9.8 },
+    { "word": "শুরু", "start": 9.8, "end": 10.6 },
+    { "word": "করুন", "start": 10.6, "end": 11.8 }
+  ]
+}

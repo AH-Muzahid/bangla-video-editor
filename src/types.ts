@@ -1,0 +1,60 @@
+export type StyleRefId =
+  | "ref_01_hook"
+  | "ref_02_blue_card"
+  | "ref_03_photo_stack"
+  | "ref_04_emphasis_quote"
+  | "ref_05_split_broll"
+  | "ref_06_stat_highlight"
+  | "ref_07_dark_glass_card"
+  | "ref_08_comparison"
+  | "ref_09_speaker_only"
+  | "ref_10_cta";
+
+export type ThemeVariant =
+  | "royal-blue"
+  | "dark-glass"
+  | "cream-paper"
+  | "minimal-black"
+  | "emerald";
+
+export type TransitionType = "flash" | "slide-up" | "zoom" | "none";
+export type SfxType = "whoosh" | "pop" | "flash" | "tick" | "none";
+
+export interface WordTimestamp {
+  word: string;
+  start: number;
+  end: number;
+}
+
+export interface SceneItem {
+  id: string;
+  refId: StyleRefId;
+  theme?: ThemeVariant;
+  start: number;
+  end: number;
+  title?: string;
+  subtitle?: string;
+  badge?: string;
+  icons?: string[];
+  mediaSrc?: string;
+  statValue?: string;
+  statLabel?: string;
+  leftLabel?: string;
+  rightLabel?: string;
+  displayMode?: "fullscreen" | "overlay-top" | "overlay-center";
+  transition?: TransitionType;
+  sfx?: SfxType;
+}
+
+export interface TimelineConfig {
+  meta: {
+    title: string;
+    fps: number;
+    width: number;
+    height: number;
+    durationInSeconds: number;
+    speakerVideoSrc?: string;
+  };
+  scenes: SceneItem[];
+  captions: WordTimestamp[];
+}

@@ -1,0 +1,64 @@
+{
+  "styles": [
+    {
+      "refId": "ref_01_hook",
+      "name": "Big Hook Title",
+      "useWhen": "Opening 0-3s hook or major topic shift",
+      "props": ["badge", "title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_02_blue_card",
+      "name": "Icon Feature Card",
+      "useWhen": "Explaining 1-2 objects, tools, or concepts with icons",
+      "props": ["icons", "title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_03_photo_stack",
+      "name": "Photo / Story Stack",
+      "useWhen": "Showing a story moment, screenshot, or product card",
+      "props": ["mediaSrc", "title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_04_emphasis_quote",
+      "name": "Emphasis Serif Quote",
+      "useWhen": "Emotional or high-impact Bengali keyword/quote",
+      "props": ["title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_05_split_broll",
+      "name": "Split B-Roll + Text",
+      "useWhen": "Showing stock video/photo B-roll on top half with Bengali takeaway",
+      "props": ["mediaSrc", "badge", "title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_06_stat_highlight",
+      "name": "Stat / Number Highlight",
+      "useWhen": "Any percentage, multiplier, price, or time metric",
+      "props": ["statValue", "statLabel", "theme"]
+    },
+    {
+      "refId": "ref_07_dark_glass_card",
+      "name": "Dark Glass Info Card",
+      "useWhen": "Clean minimal bullet/explanation card",
+      "props": ["badge", "title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_08_comparison",
+      "name": "Before vs After Comparison",
+      "useWhen": "Contrasting two options, old vs new, or before/after",
+      "props": ["title", "leftLabel", "rightLabel", "theme"]
+    },
+    {
+      "refId": "ref_09_speaker_only",
+      "name": "Speaker Focus",
+      "useWhen": "Letting the speaker talk directly with kinetic subtitles only",
+      "props": ["title"]
+    },
+    {
+      "refId": "ref_10_cta",
+      "name": "Call To Action",
+      "useWhen": "Closing 2-4s CTA (Follow, Comment, Link in bio)",
+      "props": ["title", "subtitle", "theme"]
+    }
+  ]
+}

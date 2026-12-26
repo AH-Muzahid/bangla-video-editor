@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DiGo-Style Bangla Video Feedback</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #090b10; color: #e5e7eb; font-family: system-ui, -apple-system, sans-serif; display: flex; height: 100vh; overflow: hidden; }
+    .sidebar { width: 250px; background: #10131b; border-right: 1px solid #1e2432; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 24px; }
+    .right { width: 350px; background: #10131b; border-left: 1px solid #1e2432; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .player-wrap { position: relative; height: 68vh; aspect-ratio: 9/16; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid #262e40; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    video { width: 100%; height: 100%; object-fit: contain; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    .timeline-box { width: 100%; max-width: 720px; background: #111520; border: 1px solid #1e2432; border-radius: 12px; padding: 12px; }
+    .timeline-track { position: relative; height: 34px; background: #181d2b; border-radius: 8px; overflow: hidden; cursor: pointer; display: flex; }
+    .scene-block { height: 100%; border-right: 1px solid #090b10; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.85); overflow: hidden; white-space: nowrap; padding: 0 4px; }
+    .playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #facc15; pointer-events: none; }
+    .marker-dot { position: absolute; top: 2px; width: 8px; height: 8px; border-radius: 999px; background: #ef4444; transform: translateX(-50%); pointer-events: none; }
+    .controls { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: #9ca3af; }
+    select, textarea, button { background: #181d2a; color: #f3f4f6; border: 1px solid #293144; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: #2563eb; border-color: #3b82f6; }
+    button.primary:hover { background: #1d4ed8; }
+    .note-card { background: #161b26; border: 1px solid #252d3f; border-radius: 10px; padding: 10px; font-size: 13px; }
+    .note-card.resolved { opacity: 0.5; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #1e293b; color: #60a5fa; margin-bottom: 6px; }
+    .ts-btn { color: #facc15; cursor: pointer; font-weight: 700; margin-right: 6px; }
+    h3 { font-size: 12px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h3>Versions</h3>
+    <select id="versionSelect"></select>
+    <h3>Tools</h3>
+    <button id="toggleDrawBtn">Draw Mode: ON</button>
+    <button id="clearDrawBtn">Clear Markup</button>
+    <button id="copyPromptBtn">Copy "do my revision"</button>
+    <p style="font-size: 12px; color: #9ca3af; line-height: 1.5; margin-top: 6px;">
+      Shortcuts: <b>Space</b> Play/Pause, <b>&larr;/&rarr;</b> Frame step. Draw on any paused frame and save a note.
+    </p>
+  </div>
+
+  <div class="main">
+    <div class="player-wrap">
+      <video id="video" controls></video>
+      <canvas id="drawCanvas"></canvas>
+    </div>
+
+    <div class="timeline-box">
+      <div class="controls">
+        <span id="timeDisplay" style="font-family: monospace; font-size: 13px; color: #facc15;">0.00s</span>
+        <span>Click timeline to seek • Red dots = saved notes</span>
+      </div>
+      <div class="timeline-track" id="timelineTrack">
+        <div class="playhead" id="playhead" style="left: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <h3>New Review Note</h3>
+    <select id="category">
+      <option>Text / captions</option>
+      <option>Timing</option>
+      <option>Graphics / animation</option>
+      <option>Colour</option>
+      <option>Sound / SFX</option>
+    </select>
+    <textarea id="noteText" rows="3" placeholder="যেমন: 0:15 এ আইকন পরিবর্তন করে ফ্ল্যাশলাইট দাও..."></textarea>
+    <button class="primary" id="saveNoteBtn">Save Note &amp; Frame</button>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 8px;">
+      <h3>Saved Notes</h3>
+      <select id="filterStatus" style="padding:4px 8px; font-size:11px;">
+        <option value="all">All</option>
+        <option value="open">Open</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+    <div id="notesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    const versionSelect = document.getElementById("versionSelect");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const notesList = document.getElementById("notesList");
+    const timelineTrack = document.getElementById("timelineTrack");
+    const playhead = document.getElementById("playhead");
+    const filterStatus = document.getElementById("filterStatus");
+
+    let drawEnabled = true;
+    let drawing = false;
+    let durationSec = 12;
+    let cachedNotes = [];
+    const SCENE_COLORS = ["#1e3a8a", "#065f46", "#312e81", "#3f3f46", "#7c2d12"];
+
+    function syncCanvasSize() {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+    }
+    window.addEventListener("resize", syncCanvasSize);
+
+    document.addEventListener("keydown", (e) => {
+      if (["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); video.paused ? video.play() : video.pause(); }
+      if (e.code === "ArrowRight") { video.pause(); video.currentTime = Math.min(durationSec, video.currentTime + 1/30); }
+      if (e.code === "ArrowLeft") { video.pause(); video.currentTime = Math.max(0, video.currentTime - 1/30); }
+    });
+
+    document.getElementById("toggleDrawBtn").onclick = (e) => {
+      drawEnabled = !drawEnabled;
+      canvas.style.pointerEvents = drawEnabled ? "auto" : "none";
+      e.target.textContent = `Draw Mode: ${drawEnabled ? "ON" : "OFF"}`;
+    };
+
+    document.getElementById("clearDrawBtn").onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    canvas.addEventListener("mousedown", (e) => {
+      if (!drawEnabled) return;
+      video.pause();
+      drawing = true;
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+    canvas.addEventListener("mousemove", (e) => {
+      if (!drawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    });
+    window.addEventListener("mouseup", () => { drawing = false; });
+
+    video.addEventListener("timeupdate", () => {
+      timeDisplay.textContent = `${video.currentTime.toFixed(2)}s`;
+      const pct = durationSec > 0 ? (video.currentTime / durationSec) * 100 : 0;
+      playhead.style.left = `${Math.min(100, pct)}%`;
+    });
+
+    timelineTrack.addEventListener("click", (e) => {
+      const rect = timelineTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      video.currentTime = ratio * durationSec;
+    });
+
+    async function loadTimeline() {
+      const res = await fetch("/api/timeline");
+      const data = await res.json();
+      durationSec = data.meta?.durationInSeconds || 12;
+      timelineTrack.querySelectorAll(".scene-block").forEach(el => el.remove());
+      (data.scenes || []).forEach((s, idx) => {
+        const div = document.createElement("div");
+        div.className = "scene-block";
+        div.style.width = `${((s.end - s.start) / durationSec) * 100}%`;
+        div.style.background = SCENE_COLORS[idx % SCENE_COLORS.length];
+        div.textContent = s.refId.replace("ref_", "");
+        timelineTrack.insertBefore(div, playhead);
+      });
+    }
+
+    async function loadVersions() {
+      const res = await fetch("/api/versions");
+      const { versions } = await res.json();
+      versionSelect.innerHTML = versions.map(v => `<option value="${v}">${v}</option>`).join("");
+      if (versions.length) {
+        video.src = `/renders/${versions[versions.length - 1]}`;
+        versionSelect.value = versions[versions.length - 1];
+      }
+      setTimeout(syncCanvasSize, 200);
+    }
+    versionSelect.onchange = () => { video.src = `/renders/${versionSelect.value}`; };
+
+    function captureCompositeFrame() {
+      const off = document.createElement("canvas");
+      off.width = 540;
+      off.height = 960;
+      const octx = off.getContext("2d");
+      octx.drawImage(video, 0, 0, off.width, off.height);
+      octx.drawImage(canvas, 0, 0, off.width, off.height);
+      return off.toDataURL("image/png");
+    }
+
+    function renderNotes() {
+      const filter = filterStatus.value;
+      const filtered = cachedNotes.filter(n => filter === "all" || n.status === filter);
+      notesList.innerHTML = filtered.map(n => `
+        <div class="note-card ${n.status === "resolved" ? "resolved" : ""}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">${n.category}</span>
+            ${n.status === "open" ? `<button onclick="resolveNote('${n.id}')" style="padding:2px 6px; font-size:11px;">Resolve</button>` : `<span style="font-size:11px; color:#34d399;">Done</span>`}
+          </div>
+          <div>
+            <span class="ts-btn" onclick="document.getElementById('video').currentTime=${n.timestamp}">${n.timestamp.toFixed(2)}s</span>
+            <span>${n.text}</span>
+          </div>
+        </div>
+      `).join("");
+
+      timelineTrack.querySelectorAll(".marker-dot").forEach(el => el.remove());
+      cachedNotes.forEach(n => {
+        const dot = document.createElement("div");
+        dot.className = "marker-dot";
+        dot.style.left = `${(n.timestamp / durationSec) * 100}%`;
+        timelineTrack.appendChild(dot);
+      });
+    }
+
+    window.resolveNote = async (id) => {
+      await fetch(`/api/notes/${id}/resolve`, { method: "POST" });
+      loadNotes();
+    };
+
+    filterStatus.onchange = renderNotes;
+
+    async function loadNotes() {
+      const res = await fetch("/api/notes");
+      const { notes } = await res.json();
+      cachedNotes = notes;
+      renderNotes();
+    }
+
+    document.getElementById("copyPromptBtn").onclick = () => {
+      navigator.clipboard.writeText("do my revision");
+      alert('Copied "do my revision" — paste it to your AI editor!');
+    };
+
+    document.getElementById("saveNoteBtn").onclick = async () => {
+      const text = document.getElementById("noteText").value.trim();
+      if (!text) return;
+      await fetch("/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          version: versionSelect.value,
+          timestamp: video.currentTime,
+          category: document.getElementById("category").value,
+          text,
+          frameDataUrl: captureCompositeFrame(),
+        }),
+      });
+      document.getElementById("noteText").value = "";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      loadNotes();
+    };
+
+    loadTimeline();
+    loadVersions();
+    loadNotes();
+  </script>
+</body>
+</html>

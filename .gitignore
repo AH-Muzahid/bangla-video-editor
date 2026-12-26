@@ -1,0 +1,6 @@
+node_modules/
+.remotion/
+renders/*.mp4
+assets/temp_audio.wav
+public/speaker.mp4
+.DS_Store
