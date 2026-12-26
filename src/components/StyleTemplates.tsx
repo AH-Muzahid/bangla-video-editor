@@ -55,6 +55,14 @@ const THEME_PALETTES: Record<
     border: "rgba(255, 255, 255, 0.25)",
     glow: "rgba(52, 211, 153, 0.24)",
   },
+  "warm-gold": {
+    bg: "linear-gradient(160deg, #fffdf7 0%, #fbf3dc 55%, #f6e7c1 100%)",
+    cardBg: "#111214",
+    text: "#18181b",
+    accent: "#eab308",
+    border: "rgba(234, 179, 8, 0.35)",
+    glow: "rgba(250, 204, 21, 0.28)",
+  },
 };
 
 const FONT_SANS = "'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
@@ -563,6 +571,325 @@ export const SceneRenderer: React.FC<{ scene: SceneItem }> = ({ scene }) => {
           >
             {scene.rightLabel ?? "পরে"}
           </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 11. ref_11_avatar_icons: Warm cream card with circular avatar + glossy dark-gold icon squares
+  if (scene.refId === "ref_11_avatar_icons") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    const cards = scene.iconCards ?? [
+      { icon: "heart", label: "স্ট্যামিনা" },
+      { icon: "flashlight", label: "এনার্জি" },
+    ];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            width: "94%",
+            borderRadius: 40,
+            background: "rgba(255,255,255,0.78)",
+            border: "2px solid rgba(234,179,8,0.28)",
+            padding: "48px 40px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 32,
+            boxShadow: "0 28px 64px rgba(0,0,0,0.12)",
+            transform: `translateY(${interpolate(s1, [0, 1], [40, 0])}px)`,
+            opacity: s1,
+          }}
+        >
+          <div
+            style={{
+              width: 240,
+              height: 240,
+              borderRadius: 999,
+              overflow: "hidden",
+              border: "5px solid #eab308",
+              background: "#18181b",
+              flexShrink: 0,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            {scene.avatarSrc ? (
+              <Img src={scene.avatarSrc.startsWith("http") ? scene.avatarSrc : staticFile(scene.avatarSrc)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <DefaultIcon name="spark" color="#eab308" />
+            )}
+          </div>
+          <div style={{ display: "flex", gap: 22, flex: 1, justifyContent: "center" }}>
+            {cards.map((c, idx) => {
+              const cardSpring = spring({ frame: Math.max(0, frame - idx * 5), fps, config: { damping: 12, stiffness: 150 } });
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    width: 190,
+                    height: 210,
+                    borderRadius: 28,
+                    background: "linear-gradient(160deg, #1f1f23 0%, #09090b 100%)",
+                    border: "2px solid rgba(250,204,21,0.45)",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: 14,
+                    transform: `scale(${cardSpring}) translateY(${floatY * (idx % 2 === 0 ? 1 : -1)}px)`,
+                    boxShadow: "0 18px 40px rgba(0,0,0,0.28)",
+                  }}
+                >
+                  <DefaultIcon name={c.icon} color="#facc15" />
+                  <div style={{ fontSize: 30, fontWeight: 700, color: "#fef08a" }}>{c.label}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        {scene.title && (
+          <div style={{ position: "relative", marginTop: 36, fontSize: 48, fontWeight: 800, color: p.text, textAlign: "center", opacity: s2 }}>
+            <RichBanglaText text={scene.title} accent="#b45309" />
+          </div>
+        )}
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 12. ref_12_badge_icon_grid: Dark glossy icon cards with red X or green/gold Check badges (like chips/chocolate/biscuit)
+  if (scene.refId === "ref_12_badge_icon_grid") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    const cards = scene.iconCards ?? [
+      { icon: "box", label: "চিপস", status: "cross" },
+      { icon: "box", label: "চকলেট", status: "cross" },
+      { icon: "box", label: "বিস্কিট", status: "cross" },
+    ];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div style={{ position: "relative", display: "flex", gap: 28, justifyContent: "center", flexWrap: "wrap" }}>
+          {cards.map((c, idx) => {
+            const cSpring = spring({ frame: Math.max(0, frame - idx * 6), fps, config: { damping: 12, stiffness: 150 } });
+            const isCheck = c.status === "check";
+            const isCross = c.status === "cross";
+            return (
+              <div
+                key={idx}
+                style={{
+                  position: "relative",
+                  width: 260,
+                  height: 290,
+                  borderRadius: 34,
+                  background: "linear-gradient(160deg, #1c1c21 0%, #09090b 100%)",
+                  border: "2px solid rgba(250,204,21,0.45)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 18,
+                  transform: `scale(${cSpring}) translateY(${floatY * (idx % 2 === 0 ? 1 : -1)}px)`,
+                  boxShadow: "0 24px 54px rgba(0,0,0,0.3)",
+                }}
+              >
+                {(isCross || isCheck) && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: -14,
+                      right: -14,
+                      width: 56,
+                      height: 56,
+                      borderRadius: 999,
+                      background: isCheck ? "#facc15" : "#ef4444",
+                      color: isCheck ? "#09090b" : "#ffffff",
+                      fontSize: 30,
+                      fontWeight: 900,
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      border: "4px solid #fffdf7",
+                      boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
+                    }}
+                  >
+                    {isCheck ? "✓" : "✕"}
+                  </div>
+                )}
+                <DefaultIcon name={c.icon} color="#facc15" />
+                <div style={{ fontSize: 36, fontWeight: 700, color: "#fef08a" }}>{c.label}</div>
+              </div>
+            );
+          })}
+        </div>
+        {scene.title && (
+          <div style={{ position: "relative", marginTop: 42, fontSize: 48, fontWeight: 800, color: p.text, textAlign: "center", opacity: s2 }}>
+            <RichBanglaText text={scene.title} accent="#b45309" />
+          </div>
+        )}
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 13. ref_13_laptop_mockup: Dark card + laptop preview frame
+  if (scene.refId === "ref_13_laptop_mockup") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            width: "94%",
+            borderRadius: 36,
+            background: "#111214",
+            padding: 36,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 28,
+            boxShadow: "0 28px 64px rgba(0,0,0,0.35)",
+            transform: `translateY(${interpolate(s1, [0, 1], [40, 0])}px)`,
+            opacity: s1,
+          }}
+        >
+          <div style={{ flex: 1, color: "#ffffff", fontSize: 44, fontWeight: 800, lineHeight: 1.35 }}>
+            <RichBanglaText text={scene.title} accent="#facc15" />
+          </div>
+          <div
+            style={{
+              width: 380,
+              height: 240,
+              borderRadius: 18,
+              border: "8px solid #3f3f46",
+              background: "#09090b",
+              overflow: "hidden",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            {scene.mediaSrc ? (
+              <Img src={scene.mediaSrc.startsWith("http") ? scene.mediaSrc : staticFile(scene.mediaSrc)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <div style={{ color: "#facc15", fontSize: 28, fontWeight: 700 }}>PREVIEW</div>
+            )}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 14. ref_14_timeline_bullets: Vertical dotted timeline bullets on left + speaker frame on right
+  if (scene.refId === "ref_14_timeline_bullets") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    const items = scene.bullets ?? ["অ্যাপ কিংবা", "ওয়েবসাইট থেকে"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            width: "94%",
+            borderRadius: 36,
+            background: "rgba(255,255,255,0.82)",
+            border: "2px solid rgba(234,179,8,0.28)",
+            padding: 40,
+            display: "flex",
+            alignItems: "center",
+            gap: 28,
+            boxShadow: "0 24px 56px rgba(0,0,0,0.12)",
+          }}
+        >
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22, borderLeft: "3px dashed #eab308", paddingLeft: 24 }}>
+            {items.map((item, idx) => {
+              const bSpring = spring({ frame: Math.max(0, frame - idx * 6), fps, config: { damping: 14, stiffness: 140 } });
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    background: "#18181b",
+                    color: "#ffffff",
+                    padding: "18px 26px",
+                    borderRadius: 18,
+                    fontSize: 34,
+                    fontWeight: 700,
+                    transform: `translateX(${interpolate(bSpring, [0, 1], [-30, 0])}px)`,
+                    opacity: bSpring,
+                    boxShadow: "0 10px 24px rgba(0,0,0,0.2)",
+                  }}
+                >
+                  {item}
+                </div>
+              );
+            })}
+          </div>
+          {scene.mediaSrc && (
+            <Img
+              src={scene.mediaSrc.startsWith("http") ? scene.mediaSrc : staticFile(scene.mediaSrc)}
+              style={{ width: 280, height: 320, borderRadius: 24, objectFit: "cover", border: "3px solid #eab308" }}
+            />
+          )}
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 15. ref_15_product_callout: Dark banner with glowing yellow product circle + CTA pill
+  if (scene.refId === "ref_15_product_callout") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            width: "94%",
+            borderRadius: 36,
+            background: "linear-gradient(135deg, #18181b 0%, #27272a 100%)",
+            border: "2px solid rgba(250,204,21,0.45)",
+            padding: "44px 40px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 24,
+            boxShadow: "0 28px 64px rgba(0,0,0,0.35)",
+            transform: `scale(${s1})`,
+          }}
+        >
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 52, fontWeight: 800, color: "#facc15", lineHeight: 1.3 }}>
+              <RichBanglaText text={scene.title} accent="#ffffff" />
+            </div>
+            {scene.subtitle && (
+              <div
+                style={{
+                  marginTop: 22,
+                  display: "inline-block",
+                  padding: "12px 28px",
+                  borderRadius: 999,
+                  background: "#facc15",
+                  color: "#09090b",
+                  fontSize: 30,
+                  fontWeight: 800,
+                }}
+              >
+                {scene.subtitle}
+              </div>
+            )}
+          </div>
+          {scene.mediaSrc && (
+            <div style={{ width: 220, height: 220, borderRadius: 999, background: "#facc15", padding: 10, display: "flex", justifyContent: "center", alignItems: "center" }}>
+              <Img src={scene.mediaSrc.startsWith("http") ? scene.mediaSrc : staticFile(scene.mediaSrc)} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 999 }} />
+            </div>
+          )}
         </div>
         <SceneTransition type={scene.transition} />
       </AbsoluteFill>

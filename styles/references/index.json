@@ -2,5 +2,20 @@
   "v1_draft.mp4": [
     "ref_001.png",
     "ref_002.png"
+  ],
+  "ref_reel.mp4": [
+    "fb_ref_001.png",
+    "fb_ref_002.png",
+    "fb_ref_003.png",
+    "fb_ref_004.png",
+    "fb_ref_005.png",
+    "fb_ref_006.png",
+    "fb_ref_007.png",
+    "fb_ref_008.png",
+    "fb_ref_009.png",
+    "fb_ref_010.png",
+    "fb_ref_011.png",
+    "fb_ref_012.png",
+    "fb_ref_013.png"
   ]
 }

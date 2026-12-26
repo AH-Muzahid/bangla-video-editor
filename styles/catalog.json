@@ -59,6 +59,36 @@
       "name": "Call To Action",
       "useWhen": "Closing 2-4s CTA (Follow, Comment, Link in bio)",
       "props": ["title", "subtitle", "theme"]
+    },
+    {
+      "refId": "ref_11_avatar_icons",
+      "name": "Warm Avatar + Glossy Icon Cards",
+      "useWhen": "Pairing speaker circular avatar with 2 dark-gold glossy icon cards (e.g. Stamina + Energy)",
+      "props": ["avatarSrc", "iconCards", "title", "theme"]
+    },
+    {
+      "refId": "ref_12_badge_icon_grid",
+      "name": "Glossy Icon Cards with X / Check Badges",
+      "useWhen": "Showing Do's and Don'ts items (red X or gold Checkmark) with bouncy motion",
+      "props": ["iconCards", "title", "theme"]
+    },
+    {
+      "refId": "ref_13_laptop_mockup",
+      "name": "Laptop Screen Preview Card",
+      "useWhen": "Referring to another shot, video clip, or website/dashboard preview",
+      "props": ["title", "mediaSrc", "theme"]
+    },
+    {
+      "refId": "ref_14_timeline_bullets",
+      "name": "Dotted Timeline Bullets + Frame",
+      "useWhen": "Listing 2-3 steps/channels (e.g. App or Website) next to speaker frame",
+      "props": ["bullets", "mediaSrc", "theme"]
+    },
+    {
+      "refId": "ref_15_product_callout",
+      "name": "Product Showcase Callout + CTA Pill",
+      "useWhen": "Highlighting a product with glowing yellow badge and Order Now pill",
+      "props": ["title", "subtitle", "mediaSrc", "theme"]
     }
   ]
 }

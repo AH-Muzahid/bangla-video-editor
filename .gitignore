@@ -2,5 +2,6 @@ node_modules/
 .remotion/
 renders/*.mp4
 assets/temp_audio.wav
+assets/ref_videos/
 public/speaker.mp4
 .DS_Store

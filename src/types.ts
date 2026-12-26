@@ -8,14 +8,20 @@ export type StyleRefId =
   | "ref_07_dark_glass_card"
   | "ref_08_comparison"
   | "ref_09_speaker_only"
-  | "ref_10_cta";
+  | "ref_10_cta"
+  | "ref_11_avatar_icons"
+  | "ref_12_badge_icon_grid"
+  | "ref_13_laptop_mockup"
+  | "ref_14_timeline_bullets"
+  | "ref_15_product_callout";
 
 export type ThemeVariant =
   | "royal-blue"
   | "dark-glass"
   | "cream-paper"
   | "minimal-black"
-  | "emerald";
+  | "emerald"
+  | "warm-gold";
 
 export type TransitionType = "flash" | "slide-up" | "zoom" | "none";
 export type SfxType = "whoosh" | "pop" | "flash" | "tick" | "none";
@@ -24,6 +30,12 @@ export interface WordTimestamp {
   word: string;
   start: number;
   end: number;
+}
+
+export interface IconCardItem {
+  icon: string;
+  label: string;
+  status?: "cross" | "check" | "none";
 }
 
 export interface SceneItem {
@@ -36,7 +48,10 @@ export interface SceneItem {
   subtitle?: string;
   badge?: string;
   icons?: string[];
+  iconCards?: IconCardItem[];
+  bullets?: string[];
   mediaSrc?: string;
+  avatarSrc?: string;
   statValue?: string;
   statLabel?: string;
   leftLabel?: string;
