@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, "..");
 const RENDERS_DIR = path.join(ROOT, "renders");
 const FEEDBACK_DIR = path.join(ROOT, "feedback");
 const FRAMES_DIR = path.join(FEEDBACK_DIR, "frames");
+const REFERENCES_DIR = path.join(ROOT, "styles", "references");
 const NOTES_FILE = path.join(FEEDBACK_DIR, "notes.json");
 const TIMELINE_FILE = path.join(ROOT, "src", "timeline.json");
 
@@ -18,6 +19,16 @@ app.use(express.json({ limit: "15mb" }));
 app.use(express.static(__dirname));
 app.use("/renders", express.static(RENDERS_DIR));
 app.use("/frames", express.static(FRAMES_DIR));
+app.use("/references", express.static(REFERENCES_DIR));
+
+app.get("/api/references", (_req, res) => {
+  if (!fs.existsSync(REFERENCES_DIR)) return res.json({ files: [] });
+  const files = fs
+    .readdirSync(REFERENCES_DIR)
+    .filter((f) => /\.(png|jpg|jpeg|webp)$/i.test(f))
+    .sort();
+  res.json({ files });
+});
 
 app.get("/api/timeline", (_req, res) => {
   if (!fs.existsSync(TIMELINE_FILE)) return res.json({ scenes: [], meta: { durationInSeconds: 12 } });

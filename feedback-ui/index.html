@@ -36,10 +36,22 @@
     <h3>Tools</h3>
     <button id="toggleDrawBtn">Draw Mode: ON</button>
     <button id="clearDrawBtn">Clear Markup</button>
+    <button id="openRefsBtn" class="primary">Reference Gallery</button>
     <button id="copyPromptBtn">Copy "do my revision"</button>
     <p style="font-size: 12px; color: #9ca3af; line-height: 1.5; margin-top: 6px;">
       Shortcuts: <b>Space</b> Play/Pause, <b>&larr;/&rarr;</b> Frame step. Draw on any paused frame and save a note.
     </p>
+  </div>
+
+  <div id="refsModal" style="display:none; position:fixed; inset:0; background:rgba(5,7,11,0.92); z-index:50; padding:24px; flex-direction:column; gap:14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <h2 style="font-size:18px;">Reference Frames (<span id="refCount">0</span>)</h2>
+        <input id="refSearch" placeholder="Filter e.g. reel_13, fb_ref..." style="background:#181d2a; color:#fff; border:1px solid #293144; border-radius:8px; padding:6px 10px; font-size:13px;" />
+      </div>
+      <button onclick="document.getElementById('refsModal').style.display='none'">Close</button>
+    </div>
+    <div id="refsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; overflow-y:auto; padding-right:8px;"></div>
   </div>
 
   <div class="main">
@@ -248,6 +260,36 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       loadNotes();
     };
+
+    let allRefs = [];
+    const refsModal = document.getElementById("refsModal");
+    const refsGrid = document.getElementById("refsGrid");
+    const refCount = document.getElementById("refCount");
+    const refSearch = document.getElementById("refSearch");
+
+    function renderRefs(filter = "") {
+      const list = allRefs.filter(f => f.toLowerCase().includes(filter.toLowerCase()));
+      refCount.textContent = list.length;
+      refsGrid.innerHTML = list.map(f => `
+        <div style="background:#141822; border:1px solid #262e40; border-radius:10px; overflow:hidden;">
+          <a href="/references/${f}" target="_blank">
+            <img src="/references/${f}" loading="lazy" style="width:100%; height:220px; object-fit:cover; display:block;" />
+          </a>
+          <div style="padding:6px 8px; font-size:11px; color:#9ca3af; font-family:monospace;">${f}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openRefsBtn").onclick = async () => {
+      refsModal.style.display = "flex";
+      if (!allRefs.length) {
+        const res = await fetch("/api/references");
+        const data = await res.json();
+        allRefs = data.files || [];
+      }
+      renderRefs(refSearch.value);
+    };
+    refSearch.oninput = () => renderRefs(refSearch.value);
 
     loadTimeline();
     loadVersions();
