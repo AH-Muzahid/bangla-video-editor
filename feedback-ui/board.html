@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bangla Video Editor — Figma-Style Reference Board</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #1e1e1e;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #e5e7eb;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      user-select: none;
+    }
+    .topbar {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 40; display: flex; gap: 10px; align-items: center;
+      background: #2c2c2c; border: 1px solid #3f3f46; border-radius: 12px;
+      padding: 8px 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .topbar button, .topbar input {
+      background: #1e1e1e; color: #f4f4f5; border: 1px solid #3f3f46;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    .topbar button:hover { background: #3f3f46; }
+    .topbar .pill { font-size: 12px; color: #a1a1aa; padding: 0 6px; }
+    #viewport { width: 100vw; height: 100vh; cursor: grab; position: relative; }
+    #viewport:active { cursor: grabbing; }
+    #canvas {
+      position: absolute; top: 0; left: 0;
+      transform-origin: 0 0;
+      padding: 90px 80px;
+      display: flex; flex-direction: column; gap: 64px;
+    }
+    .section {
+      background: rgba(255,255,255,0.03);
+      border: 1.5px dashed rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 28px;
+      width: max-content;
+    }
+    .section-title {
+      font-size: 20px; font-weight: 700; color: #facc15;
+      margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+    }
+    .row { display: flex; gap: 22px; align-items: flex-start; }
+    .frame-card {
+      width: 210px; display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; transition: transform 0.12s ease;
+    }
+    .frame-card:hover { transform: translateY(-4px); }
+    .frame-label {
+      font-size: 11px; font-family: monospace; color: #93c5fd;
+      display: flex; justify-content: space-between;
+    }
+    .frame-img-wrap {
+      width: 210px; height: 320px; border-radius: 10px; overflow: hidden;
+      border: 2px solid #3f3f46; background: #09090b;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    .frame-card:hover .frame-img-wrap { border-color: #3b82f6; }
+    .frame-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      z-index: 60; justify-content: center; align-items: center; flex-direction: column; gap: 14px;
+    }
+    #lightbox img { max-height: 82vh; max-width: 90vw; border-radius: 12px; border: 2px solid #3b82f6; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong style="font-size:13px; color:#facc15;">Figma Reference Board</strong>
+    <input id="searchInput" placeholder="Search reel_01, ref_012..." />
+    <button onclick="zoomBy(0.15)">+</button>
+    <span class="pill" id="zoomPct">75%</span>
+    <button onclick="zoomBy(-0.15)">-</button>
+    <button onclick="resetView()">Reset View</button>
+    <a href="/" style="text-decoration:none;"><button>Back to Feedback UI</button></a>
+  </div>
+
+  <div id="viewport">
+    <div id="canvas"></div>
+  </div>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lbImg" src="" />
+    <div id="lbCaption" style="font-family:monospace; color:#93c5fd; font-size:14px;"></div>
+  </div>
+
+  <script>
+    const viewport = document.getElementById("viewport");
+    const canvas = document.getElementById("canvas");
+    const zoomPct = document.getElementById("zoomPct");
+    const searchInput = document.getElementById("searchInput");
+
+    let scale = 0.75, tx = 40, ty = 30;
+    let dragging = false, startX = 0, startY = 0;
+    let boardItems = [];
+
+    function applyTransform() {
+      canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      zoomPct.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    window.zoomBy = (delta) => {
+      scale = Math.min(1.6, Math.max(0.25, scale + delta));
+      applyTransform();
+    };
+    window.resetView = () => { scale = 0.75; tx = 40; ty = 30; applyTransform(); };
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      scale = Math.min(1.6, Math.max(0.25, scale - e.deltaY * 0.001));
+      applyTransform();
+    }, { passive: false });
+
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".frame-card")) return;
+      dragging = true; startX = e.clientX - tx; startY = e.clientY - ty;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      tx = e.clientX - startX; ty = e.clientY - startY;
+      applyTransform();
+    });
+    window.addEventListener("mouseup", () => { dragging = false; });
+
+    function renderBoard(filter = "") {
+      const filtered = boardItems.filter(it =>
+        it.id.toLowerCase().includes(filter.toLowerCase()) ||
+        it.source.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      // Group by source video into clean Figma sections (rows)
+      const groups = {};
+      for (const item of filtered) {
+        if (!groups[item.source]) groups[item.source] = [];
+        groups[item.source].push(item);
+      }
+
+      canvas.innerHTML = Object.entries(groups).map(([src, items]) => `
+        <div class="section">
+          <div class="section-title">
+            <span># ${src}</span>
+            <span style="font-size:12px; color:#9ca3af; font-weight:500;">(${items.length} frames)</span>
+          </div>
+          <div class="row">
+            ${items.map(it => `
+              <div class="frame-card" onclick="openLightbox('/references/${it.file}', '${it.id} (${it.source})')">
+                <div class="frame-label">
+                  <span>${it.id}</span>
+                  <span style="color:#71717a;">${it.width}x${it.height}</span>
+                </div>
+                <div class="frame-img-wrap">
+                  <img src="/references/${it.file}" loading="lazy" />
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openLightbox = (src, caption) => {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCaption").textContent = caption;
+      document.getElementById("lightbox").style.display = "flex";
+    };
+
+    searchInput.oninput = () => renderBoard(searchInput.value);
+
+    fetch("/references/board.json")
+      .then(r => r.json())
+      .then(data => {
+        boardItems = data;
+        renderBoard();
+        applyTransform();
+      });
+  </script>
+</body>
+</html>
