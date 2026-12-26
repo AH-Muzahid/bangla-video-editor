@@ -1,94 +1,26 @@
 {
   "styles": [
-    {
-      "refId": "ref_01_hook",
-      "name": "Big Hook Title",
-      "useWhen": "Opening 0-3s hook or major topic shift",
-      "props": ["badge", "title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_02_blue_card",
-      "name": "Icon Feature Card",
-      "useWhen": "Explaining 1-2 objects, tools, or concepts with icons",
-      "props": ["icons", "title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_03_photo_stack",
-      "name": "Photo / Story Stack",
-      "useWhen": "Showing a story moment, screenshot, or product card",
-      "props": ["mediaSrc", "title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_04_emphasis_quote",
-      "name": "Emphasis Serif Quote",
-      "useWhen": "Emotional or high-impact Bengali keyword/quote",
-      "props": ["title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_05_split_broll",
-      "name": "Split B-Roll + Text",
-      "useWhen": "Showing stock video/photo B-roll on top half with Bengali takeaway",
-      "props": ["mediaSrc", "badge", "title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_06_stat_highlight",
-      "name": "Stat / Number Highlight",
-      "useWhen": "Any percentage, multiplier, price, or time metric",
-      "props": ["statValue", "statLabel", "theme"]
-    },
-    {
-      "refId": "ref_07_dark_glass_card",
-      "name": "Dark Glass Info Card",
-      "useWhen": "Clean minimal bullet/explanation card",
-      "props": ["badge", "title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_08_comparison",
-      "name": "Before vs After Comparison",
-      "useWhen": "Contrasting two options, old vs new, or before/after",
-      "props": ["title", "leftLabel", "rightLabel", "theme"]
-    },
-    {
-      "refId": "ref_09_speaker_only",
-      "name": "Speaker Focus",
-      "useWhen": "Letting the speaker talk directly with kinetic subtitles only",
-      "props": ["title"]
-    },
-    {
-      "refId": "ref_10_cta",
-      "name": "Call To Action",
-      "useWhen": "Closing 2-4s CTA (Follow, Comment, Link in bio)",
-      "props": ["title", "subtitle", "theme"]
-    },
-    {
-      "refId": "ref_11_avatar_icons",
-      "name": "Warm Avatar + Glossy Icon Cards",
-      "useWhen": "Pairing speaker circular avatar with 2 dark-gold glossy icon cards (e.g. Stamina + Energy)",
-      "props": ["avatarSrc", "iconCards", "title", "theme"]
-    },
-    {
-      "refId": "ref_12_badge_icon_grid",
-      "name": "Glossy Icon Cards with X / Check Badges",
-      "useWhen": "Showing Do's and Don'ts items (red X or gold Checkmark) with bouncy motion",
-      "props": ["iconCards", "title", "theme"]
-    },
-    {
-      "refId": "ref_13_laptop_mockup",
-      "name": "Laptop Screen Preview Card",
-      "useWhen": "Referring to another shot, video clip, or website/dashboard preview",
-      "props": ["title", "mediaSrc", "theme"]
-    },
-    {
-      "refId": "ref_14_timeline_bullets",
-      "name": "Dotted Timeline Bullets + Frame",
-      "useWhen": "Listing 2-3 steps/channels (e.g. App or Website) next to speaker frame",
-      "props": ["bullets", "mediaSrc", "theme"]
-    },
-    {
-      "refId": "ref_15_product_callout",
-      "name": "Product Showcase Callout + CTA Pill",
-      "useWhen": "Highlighting a product with glowing yellow badge and Order Now pill",
-      "props": ["title", "subtitle", "mediaSrc", "theme"]
-    }
+    { "refId": "ref_01_hook", "name": "Big Hook Title", "useWhen": "Opening 0-3s hook or major topic shift", "props": ["badge", "title", "subtitle", "theme"] },
+    { "refId": "ref_02_blue_card", "name": "Icon Feature Card", "useWhen": "Explaining 1-2 objects, tools, or concepts with icons", "props": ["icons", "title", "subtitle", "theme"] },
+    { "refId": "ref_03_photo_stack", "name": "Photo / Story Stack", "useWhen": "Showing a story moment, screenshot, or product card", "props": ["mediaSrc", "title", "subtitle", "theme"] },
+    { "refId": "ref_04_emphasis_quote", "name": "Emphasis Serif Quote", "useWhen": "Emotional or high-impact Bengali keyword/quote", "props": ["title", "subtitle", "theme"] },
+    { "refId": "ref_05_split_broll", "name": "Split B-Roll + Text", "useWhen": "Showing stock video/photo B-roll on top half with Bengali takeaway", "props": ["mediaSrc", "badge", "title", "subtitle", "theme"] },
+    { "refId": "ref_06_stat_highlight", "name": "Stat / Number Highlight", "useWhen": "Any percentage, multiplier, price, or time metric", "props": ["statValue", "statLabel", "theme"] },
+    { "refId": "ref_07_dark_glass_card", "name": "Dark Glass Info Card", "useWhen": "Clean minimal bullet/explanation card", "props": ["badge", "title", "subtitle", "theme"] },
+    { "refId": "ref_08_comparison", "name": "Before vs After Comparison", "useWhen": "Contrasting two options, old vs new, or before/after", "props": ["title", "leftLabel", "rightLabel", "theme"] },
+    { "refId": "ref_09_speaker_only", "name": "Speaker Focus", "useWhen": "Letting the speaker talk directly with kinetic subtitles only", "props": ["title"] },
+    { "refId": "ref_10_cta", "name": "Call To Action", "useWhen": "Closing 2-4s CTA (Follow, Comment, Link in bio)", "props": ["title", "subtitle", "theme"] },
+    { "refId": "ref_11_avatar_icons", "name": "Warm Avatar + Glossy Icon Cards", "useWhen": "Pairing speaker circular avatar with 2 dark-gold glossy icon cards", "props": ["avatarSrc", "iconCards", "title", "theme"] },
+    { "refId": "ref_12_badge_icon_grid", "name": "Glossy Icon Cards with X / Check Badges", "useWhen": "Showing Do's and Don'ts items (red X or gold Checkmark)", "props": ["iconCards", "title", "theme"] },
+    { "refId": "ref_13_laptop_mockup", "name": "Laptop Screen Preview Card", "useWhen": "Referring to another shot, video clip, or website preview", "props": ["title", "mediaSrc", "theme"] },
+    { "refId": "ref_14_timeline_bullets", "name": "Dotted Timeline Bullets + Frame", "useWhen": "Listing 2-3 steps/channels next to speaker frame", "props": ["bullets", "mediaSrc", "theme"] },
+    { "refId": "ref_15_product_callout", "name": "Product Showcase Callout + CTA Pill", "useWhen": "Highlighting a product with glowing yellow badge and Order Now pill", "props": ["title", "subtitle", "mediaSrc", "theme"] },
+    { "refId": "ref_16_calendar_grid", "name": "Weekly 7-Day Calendar Grid", "useWhen": "Mentioning weekly routines, daily schedule, or client calls every week", "props": ["title", "subtitle", "theme"] },
+    { "refId": "ref_17_waveform_audio", "name": "Conversation Audio Waveform Card", "useWhen": "Referring to talking, calls, voice notes, or podcasts", "props": ["title", "theme"] },
+    { "refId": "ref_18_collage_grid", "name": "2x2 Photo Collage Grid", "useWhen": "Showing multiple examples (universities, places, products) at once", "props": ["badge", "title", "gridImages", "theme"] },
+    { "refId": "ref_19_concentric_orbit", "name": "Cosmic Concentric Orbit Rings", "useWhen": "Showing relationships, circles (Me -> Family -> Team), or money/happiness", "props": ["badge", "title", "orbitLabels", "theme"] },
+    { "refId": "ref_20_bold_overlay_top", "name": "Bold Top Hook + Bottom Pill over Speaker", "useWhen": "High-impact Bengali hook over live speaker footage", "props": ["badge", "title", "subtitle", "theme"] },
+    { "refId": "ref_21_chat_bubble", "name": "Floating Chat / Quote Bubble", "useWhen": "Showing a viewer question, DM, or short callout", "props": ["title", "theme"] },
+    { "refId": "ref_22_kinetic_echo", "name": "Kinetic Word Echo Background", "useWhen": "Emphasizing a single power word with faded stacked echoes", "props": ["title", "theme"] }
   ]
 }

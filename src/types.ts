@@ -13,7 +13,14 @@ export type StyleRefId =
   | "ref_12_badge_icon_grid"
   | "ref_13_laptop_mockup"
   | "ref_14_timeline_bullets"
-  | "ref_15_product_callout";
+  | "ref_15_product_callout"
+  | "ref_16_calendar_grid"
+  | "ref_17_waveform_audio"
+  | "ref_18_collage_grid"
+  | "ref_19_concentric_orbit"
+  | "ref_20_bold_overlay_top"
+  | "ref_21_chat_bubble"
+  | "ref_22_kinetic_echo";
 
 export type ThemeVariant =
   | "royal-blue"
@@ -21,7 +28,10 @@ export type ThemeVariant =
   | "cream-paper"
   | "minimal-black"
   | "emerald"
-  | "warm-gold";
+  | "warm-gold"
+  | "mint-green"
+  | "cosmic-purple"
+  | "soft-rose";
 
 export type TransitionType = "flash" | "slide-up" | "zoom" | "none";
 export type SfxType = "whoosh" | "pop" | "flash" | "tick" | "none";
@@ -50,6 +60,8 @@ export interface SceneItem {
   icons?: string[];
   iconCards?: IconCardItem[];
   bullets?: string[];
+  gridImages?: string[];
+  orbitLabels?: string[];
   mediaSrc?: string;
   avatarSrc?: string;
   statValue?: string;

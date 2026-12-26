@@ -63,6 +63,30 @@ const THEME_PALETTES: Record<
     border: "rgba(234, 179, 8, 0.35)",
     glow: "rgba(250, 204, 21, 0.28)",
   },
+  "mint-green": {
+    bg: "linear-gradient(160deg, #f0fdf4 0%, #dcfce7 60%, #bbf7d0 100%)",
+    cardBg: "#ffffff",
+    text: "#14532d",
+    accent: "#16a34a",
+    border: "rgba(22, 163, 74, 0.28)",
+    glow: "rgba(34, 197, 94, 0.22)",
+  },
+  "cosmic-purple": {
+    bg: "radial-gradient(circle at 50% 45%, #2e1065 0%, #090514 65%, #000000 100%)",
+    cardBg: "rgba(139, 92, 246, 0.14)",
+    text: "#ffffff",
+    accent: "#a855f7",
+    border: "rgba(168, 85, 247, 0.4)",
+    glow: "rgba(168, 85, 247, 0.32)",
+  },
+  "soft-rose": {
+    bg: "linear-gradient(160deg, #fff1f2 0%, #ffe4e6 100%)",
+    cardBg: "#ffffff",
+    text: "#4c0519",
+    accent: "#e11d48",
+    border: "rgba(225, 29, 72, 0.22)",
+    glow: "rgba(244, 63, 94, 0.18)",
+  },
 };
 
 const FONT_SANS = "'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
@@ -890,6 +914,282 @@ export const SceneRenderer: React.FC<{ scene: SceneItem }> = ({ scene }) => {
               <Img src={scene.mediaSrc.startsWith("http") ? scene.mediaSrc : staticFile(scene.mediaSrc)} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 999 }} />
             </div>
           )}
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 16. ref_16_calendar_grid: Weekly 7-day calendar grid with animated badges (from reel_01)
+  if (scene.refId === "ref_16_calendar_grid") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    const days = ["শনি", "রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div style={{ position: "relative", width: "94%", textAlign: "center" }}>
+          <div style={{ fontSize: 58, fontWeight: 800, color: p.text, marginBottom: 32, opacity: s1 }}>
+            <RichBanglaText text={scene.title ?? "প্রত্যেক *সপ্তাহে*"} accent="#d97706" />
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>
+            {days.map((day, idx) => {
+              const dSpring = spring({ frame: Math.max(0, frame - idx * 3), fps, config: { damping: 12, stiffness: 150 } });
+              return (
+                <div
+                  key={day}
+                  style={{
+                    background: "#ffffff",
+                    border: "2px solid rgba(234,179,8,0.4)",
+                    borderRadius: 20,
+                    padding: "16px 10px",
+                    transform: `scale(${dSpring})`,
+                    boxShadow: "0 10px 24px rgba(0,0,0,0.08)",
+                  }}
+                >
+                  <div style={{ background: "#eab308", color: "#fff", borderRadius: 8, padding: "4px 0", fontSize: 22, fontWeight: 700, marginBottom: 12 }}>
+                    {day}
+                  </div>
+                  <DefaultIcon name="spark" color="#d97706" />
+                </div>
+              );
+            })}
+          </div>
+          {scene.subtitle && (
+            <div style={{ marginTop: 32, fontSize: 42, fontWeight: 700, color: p.text, opacity: s3 }}>
+              <RichBanglaText text={scene.subtitle} accent="#d97706" />
+            </div>
+          )}
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 17. ref_17_waveform_audio: Conversation card with animated audio waveform bars (from reel_01)
+  if (scene.refId === "ref_17_waveform_audio") {
+    const p = THEME_PALETTES[scene.theme ?? "warm-gold"];
+    const bars = Array.from({ length: 18 }, (_, i) => 24 + Math.abs(Math.sin(frame * 0.28 + i * 0.7)) * 68);
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            width: "92%",
+            borderRadius: 34,
+            background: "#18181b",
+            border: "2px solid rgba(234,179,8,0.4)",
+            padding: "42px 36px",
+            boxShadow: "0 24px 60px rgba(0,0,0,0.3)",
+            transform: `translateY(${interpolate(s1, [0, 1], [40, 0])}px)`,
+          }}
+        >
+          <div style={{ fontSize: 38, fontWeight: 800, color: "#facc15", marginBottom: 24 }}>
+            {scene.title ?? "Conversation"}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, height: 110 }}>
+            {bars.map((h, i) => (
+              <div key={i} style={{ width: 12, height: h, borderRadius: 999, background: "#facc15" }} />
+            ))}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 18. ref_18_collage_grid: 2x2 rounded photo collage with bold Bengali headline (from reel_07)
+  if (scene.refId === "ref_18_collage_grid") {
+    const p = THEME_PALETTES[scene.theme ?? "mint-green"];
+    const imgs = scene.gridImages ?? [];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div style={{ position: "relative", width: "94%", textAlign: "center" }}>
+          {scene.badge && (
+            <div style={{ display: "inline-block", padding: "8px 22px", borderRadius: 999, background: "#ef4444", color: "#fff", fontSize: 28, fontWeight: 800, marginBottom: 16 }}>
+              {scene.badge}
+            </div>
+          )}
+          <div style={{ fontSize: 58, fontWeight: 800, color: p.text, marginBottom: 30, opacity: s1 }}>
+            <RichBanglaText text={scene.title} accent={p.accent} />
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                style={{
+                  height: 260,
+                  borderRadius: 24,
+                  overflow: "hidden",
+                  border: `3px solid ${p.accent}`,
+                  background: "rgba(255,255,255,0.7)",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  transform: `scale(${spring({ frame: Math.max(0, frame - idx * 4), fps })})`,
+                }}
+              >
+                {imgs[idx] ? (
+                  <Img src={imgs[idx].startsWith("http") ? imgs[idx] : staticFile(imgs[idx])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                ) : (
+                  <DefaultIcon name="spark" color={p.accent} />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 19. ref_19_concentric_orbit: Deep cosmic purple glowing concentric rings (from reel_13 Digonto demo)
+  if (scene.refId === "ref_19_concentric_orbit") {
+    const p = THEME_PALETTES[scene.theme ?? "cosmic-purple"];
+    const labels = scene.orbitLabels ?? ["Family", "Extended", "Team"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        {scene.title && (
+          <div style={{ position: "absolute", top: 200, fontSize: 44, fontWeight: 700, color: "#e9d5ff", opacity: s1 }}>
+            <RichBanglaText text={scene.title} accent="#c084fc" />
+          </div>
+        )}
+        <div style={{ position: "relative", width: 720, height: 720, display: "flex", justifyContent: "center", alignItems: "center" }}>
+          {[680, 500, 320].map((size, i) => (
+            <div
+              key={size}
+              style={{
+                position: "absolute",
+                width: size,
+                height: size,
+                borderRadius: 999,
+                border: "2px solid rgba(168,85,247,0.45)",
+                boxShadow: "0 0 32px rgba(168,85,247,0.22)",
+                transform: `rotate(${frame * (i % 2 === 0 ? 0.35 : -0.35)}deg)`,
+              }}
+            />
+          ))}
+          <div
+            style={{
+              position: "relative",
+              padding: "24px 52px",
+              borderRadius: 999,
+              background: "linear-gradient(135deg, #7e22ce 0%, #4c1d95 100%)",
+              border: "3px solid #d8b4fe",
+              fontSize: 56,
+              fontWeight: 900,
+              color: "#ffffff",
+              boxShadow: "0 0 48px rgba(168,85,247,0.7)",
+              transform: `scale(${s1})`,
+            }}
+          >
+            {scene.badge ?? "আমি"}
+          </div>
+          {labels.slice(0, 3).map((lbl, idx) => (
+            <div
+              key={lbl}
+              style={{
+                position: "absolute",
+                top: idx === 0 ? 70 : idx === 1 ? 560 : 300,
+                left: idx === 2 ? 40 : undefined,
+                padding: "10px 24px",
+                borderRadius: 999,
+                background: "rgba(88,28,135,0.85)",
+                border: "1.5px solid #c084fc",
+                color: "#f3e8ff",
+                fontSize: 28,
+                fontWeight: 700,
+                opacity: s2,
+              }}
+            >
+              {lbl}
+            </div>
+          ))}
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 20. ref_20_bold_overlay_top: Huge Bengali hook text at top over speaker + bottom pill (from reel_02/07/14)
+  if (scene.refId === "ref_20_bold_overlay_top") {
+    const p = THEME_PALETTES[scene.theme ?? "minimal-black"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "space-between", alignItems: "center", padding: "140px 56px 260px", fontFamily: FONT_SANS }}>
+        <div style={{ textAlign: "center", transform: `translateY(${interpolate(s1, [0, 1], [-30, 0])}px)`, opacity: s1 }}>
+          {scene.badge && (
+            <div style={{ fontSize: 36, fontWeight: 700, color: "#ffffff", textShadow: "0 4px 16px rgba(0,0,0,0.8)", marginBottom: 8 }}>
+              {scene.badge}
+            </div>
+          )}
+          <div style={{ fontSize: 92, fontWeight: 900, color: p.accent, lineHeight: 1.15, textShadow: "0 8px 28px rgba(0,0,0,0.85)" }}>
+            {scene.title}
+          </div>
+        </div>
+        {scene.subtitle && (
+          <div
+            style={{
+              padding: "16px 38px",
+              borderRadius: 18,
+              background: "#fdfbf7",
+              color: "#18181b",
+              fontSize: 38,
+              fontWeight: 800,
+              boxShadow: "0 14px 34px rgba(0,0,0,0.45)",
+              transform: `scale(${s2})`,
+            }}
+          >
+            {scene.subtitle}
+          </div>
+        )}
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 21. ref_21_chat_bubble: Clean pastel screen with floating white chat bubble (from reel_02/10)
+  if (scene.refId === "ref_21_chat_bubble") {
+    const p = THEME_PALETTES[scene.theme ?? "soft-rose"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 64, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div
+          style={{
+            position: "relative",
+            background: "#ffffff",
+            borderRadius: 32,
+            padding: "40px 48px",
+            boxShadow: "0 24px 56px rgba(0,0,0,0.12)",
+            border: `2px solid ${p.border}`,
+            maxWidth: "90%",
+            textAlign: "center",
+            transform: `scale(${s1})`,
+          }}
+        >
+          <div style={{ fontSize: 48, fontWeight: 700, color: p.text, lineHeight: 1.4 }}>
+            <RichBanglaText text={scene.title} accent={p.accent} />
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 22. ref_22_kinetic_echo: Repeated faded word background with bold center hero word (from reel_09)
+  if (scene.refId === "ref_22_kinetic_echo") {
+    const p = THEME_PALETTES[scene.theme ?? "minimal-black"];
+    const word = scene.title ?? "LIMITLESS";
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT_SANS, overflow: "hidden" }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div style={{ position: "relative", textAlign: "center", display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ fontSize: 100, fontWeight: 900, color: p.text, opacity: 0.12, letterSpacing: 6 }}>{word}</div>
+          <div style={{ fontSize: 112, fontWeight: 900, color: p.accent, letterSpacing: 6, transform: `scale(${s1})`, textShadow: `0 10px 40px ${p.glow}` }}>
+            {word}
+          </div>
+          <div style={{ fontSize: 100, fontWeight: 900, color: p.text, opacity: 0.12, letterSpacing: 6 }}>{word}</div>
         </div>
         <SceneTransition type={scene.transition} />
       </AbsoluteFill>
