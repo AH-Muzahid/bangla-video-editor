@@ -21,6 +21,12 @@
     { "refId": "ref_19_concentric_orbit", "name": "Cosmic Concentric Orbit Rings", "useWhen": "Showing relationships, circles (Me -> Family -> Team), or money/happiness", "props": ["badge", "title", "orbitLabels", "theme"] },
     { "refId": "ref_20_bold_overlay_top", "name": "Bold Top Hook + Bottom Pill over Speaker", "useWhen": "High-impact Bengali hook over live speaker footage", "props": ["badge", "title", "subtitle", "theme"] },
     { "refId": "ref_21_chat_bubble", "name": "Floating Chat / Quote Bubble", "useWhen": "Showing a viewer question, DM, or short callout", "props": ["title", "theme"] },
-    { "refId": "ref_22_kinetic_echo", "name": "Kinetic Word Echo Background", "useWhen": "Emphasizing a single power word with faded stacked echoes", "props": ["title", "theme"] }
+    { "refId": "ref_22_kinetic_echo", "name": "Kinetic Word Echo Background", "useWhen": "Emphasizing a single power word with faded stacked echoes", "props": ["title", "theme"] },
+    { "refId": "ref_23_notepad_list", "name": "Cream Notepad Numbered List", "useWhen": "Listing 3-5 skills, services, or action points on paper card", "props": ["title", "bullets"] },
+    { "refId": "ref_24_speaker_checklist_pip", "name": "Floating Checklist PiP over Speaker", "useWhen": "Adding a clean checklist card on top-right while speaker talks", "props": ["title", "bullets"] },
+    { "refId": "ref_25_horizontal_stepper", "name": "Horizontal Progress Stepper", "useWhen": "Showing progression (Grade 1 -> Grade 6, Step 1 -> Step 3)", "props": ["title", "subtitle", "bullets"] },
+    { "refId": "ref_26_radial_gauge", "name": "Animated Radial Percentage Gauge", "useWhen": "Visualizing percentages, completion, or growth metrics", "props": ["statValue", "title", "theme"] },
+    { "refId": "ref_27_cinematic_red_vignette", "name": "Cinematic Red Vignette Dramatic Title", "useWhen": "Bold dramatic/emotional statement with dark-red glow", "props": ["title", "subtitle"] },
+    { "refId": "ref_28_highlighted_bar", "name": "Neon Yellow Highlighted Text Bar", "useWhen": "Punchy keyword callout bar over speaker video", "props": ["title", "subtitle"] }
   ]
 }

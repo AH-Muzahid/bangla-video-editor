@@ -20,7 +20,13 @@ export type StyleRefId =
   | "ref_19_concentric_orbit"
   | "ref_20_bold_overlay_top"
   | "ref_21_chat_bubble"
-  | "ref_22_kinetic_echo";
+  | "ref_22_kinetic_echo"
+  | "ref_23_notepad_list"
+  | "ref_24_speaker_checklist_pip"
+  | "ref_25_horizontal_stepper"
+  | "ref_26_radial_gauge"
+  | "ref_27_cinematic_red_vignette"
+  | "ref_28_highlighted_bar";
 
 export type ThemeVariant =
   | "royal-blue"

@@ -1196,6 +1196,198 @@ export const SceneRenderer: React.FC<{ scene: SceneItem }> = ({ scene }) => {
     );
   }
 
+  // 23. ref_23_notepad_list: Cream paper notepad with numbered Bengali list (from reel_16, reel_22)
+  if (scene.refId === "ref_23_notepad_list") {
+    const items = scene.bullets ?? ["১. AI অটোমেশন", "২. ফেসবুক এড", "৩. ভিডিও এডিটিং"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg="linear-gradient(160deg, #fdfbf7 0%, #f3ebd3 100%)" glow="rgba(234,179,8,0.18)" />}
+        <div
+          style={{
+            position: "relative",
+            width: "92%",
+            borderRadius: 28,
+            background: "#fffef9",
+            border: "2px solid #e5dcc5",
+            padding: "48px 44px",
+            boxShadow: "0 24px 60px rgba(0,0,0,0.14)",
+            transform: `translateY(${interpolate(s1, [0, 1], [40, 0])}px)`,
+          }}
+        >
+          {scene.title && (
+            <div style={{ fontSize: 48, fontWeight: 800, color: "#1c1917", marginBottom: 28, borderBottom: "3px solid #eab308", paddingBottom: 14 }}>
+              <RichBanglaText text={scene.title} accent="#b45309" />
+            </div>
+          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            {items.map((item, idx) => {
+              const bSpring = spring({ frame: Math.max(0, frame - idx * 5), fps, config: { damping: 14, stiffness: 140 } });
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    fontSize: 40,
+                    fontWeight: 700,
+                    color: "#292524",
+                    padding: "14px 20px",
+                    borderRadius: 14,
+                    background: idx === 0 ? "rgba(250,204,21,0.28)" : "rgba(0,0,0,0.03)",
+                    transform: `translateX(${interpolate(bSpring, [0, 1], [-24, 0])}px)`,
+                    opacity: bSpring,
+                  }}
+                >
+                  {item}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 24. ref_24_speaker_checklist_pip: Floating white checklist card on top-right over speaker (from reel_22)
+  if (scene.refId === "ref_24_speaker_checklist_pip") {
+    const items = scene.bullets ?? ["AI অটোমেশন", "ফেসবুক এড", "ভিডিও এডিটিং"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "flex-end", padding: "180px 44px", fontFamily: FONT_SANS }}>
+        <div
+          style={{
+            width: 460,
+            borderRadius: 26,
+            background: "rgba(255,255,255,0.96)",
+            padding: "28px 26px",
+            boxShadow: "0 20px 48px rgba(0,0,0,0.35)",
+            border: "2px solid rgba(250,204,21,0.6)",
+            transform: `translateX(${interpolate(s1, [0, 1], [60, 0])}px)`,
+            opacity: s1,
+          }}
+        >
+          {scene.title && (
+            <div style={{ fontSize: 30, fontWeight: 800, color: "#18181b", marginBottom: 16 }}>
+              {scene.title}
+            </div>
+          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {items.map((item, idx) => (
+              <div key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f4f4f5", padding: "10px 14px", borderRadius: 12 }}>
+                <span style={{ fontSize: 24, fontWeight: 700, color: "#18181b" }}>{item}</span>
+                <span style={{ padding: "4px 10px", borderRadius: 999, background: "#facc15", color: "#09090b", fontSize: 18, fontWeight: 800 }}>✓</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 25. ref_25_horizontal_stepper: Hero title + purple pill + horizontal dotted stepper (from reel_26)
+  if (scene.refId === "ref_25_horizontal_stepper") {
+    const steps = scene.bullets ?? ["গ্রেড ওয়ান", "গ্রেড থ্রি", "গ্রেড সিক্স"];
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 56, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg="linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%)" glow="rgba(124,58,237,0.18)" />}
+        <div style={{ position: "relative", width: "94%", textAlign: "center" }}>
+          <div style={{ fontSize: 72, fontWeight: 900, color: "#d97706", marginBottom: 18, opacity: s1 }}>
+            {scene.title}
+          </div>
+          {scene.subtitle && (
+            <div style={{ display: "inline-block", padding: "12px 34px", borderRadius: 999, background: "#6d28d9", color: "#fff", fontSize: 34, fontWeight: 800, marginBottom: 42, transform: `scale(${s2})` }}>
+              {scene.subtitle}
+            </div>
+          )}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative", padding: "0 20px" }}>
+            <div style={{ position: "absolute", left: 40, right: 40, top: 20, height: 4, background: "#6d28d9", opacity: 0.4 }} />
+            {steps.map((st, idx) => (
+              <div key={idx} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 42, height: 42, borderRadius: 999, background: "#6d28d9", border: "5px solid #fff", boxShadow: "0 6px 16px rgba(109,40,217,0.4)" }} />
+                <div style={{ fontSize: 28, fontWeight: 700, color: "#1e293b" }}>{st}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 26. ref_26_radial_gauge: Animated circular percentage gauge (from reel_21, reel_23)
+  if (scene.refId === "ref_26_radial_gauge") {
+    const p = THEME_PALETTES[scene.theme ?? "dark-glass"];
+    const pct = Math.min(100, Math.max(0, Number(scene.statValue?.replace(/[^0-9]/g, "") || 75)));
+    const dashOffset = 565 - (565 * pct * s1) / 100;
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg={p.bg} glow={p.glow} />}
+        <div style={{ position: "relative", width: 320, height: 320, display: "flex", justifyContent: "center", alignItems: "center" }}>
+          <svg width="320" height="320" viewBox="0 0 220 220" style={{ transform: "rotate(-90deg)" }}>
+            <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="20" />
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#ef4444" strokeWidth="20" strokeDasharray="565" strokeDashoffset={dashOffset} strokeLinecap="round" />
+          </svg>
+          <div style={{ position: "absolute", fontSize: 64, fontWeight: 900, color: p.text }}>
+            {scene.statValue ?? `${pct}%`}
+          </div>
+        </div>
+        {scene.title && (
+          <div style={{ position: "relative", marginTop: 28, fontSize: 48, fontWeight: 800, color: p.text, opacity: s2 }}>
+            <RichBanglaText text={scene.title} accent={p.accent} />
+          </div>
+        )}
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 27. ref_27_cinematic_red_vignette: High-contrast dark-red vignette + bold gold typography (from reel_17, reel_19)
+  if (scene.refId === "ref_27_cinematic_red_vignette") {
+    return (
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 64, fontFamily: FONT_SANS }}>
+        {!isOverlay && <SubtleBackdrop bg="radial-gradient(circle at 50% 45%, #7f1d1d 0%, #180505 60%, #000000 100%)" glow="rgba(239,68,68,0.35)" />}
+        <div style={{ position: "relative", textAlign: "center", transform: `scale(${s1})` }}>
+          {scene.subtitle && (
+            <div style={{ fontSize: 38, fontWeight: 700, color: "#fca5a5", marginBottom: 14 }}>{scene.subtitle}</div>
+          )}
+          <div style={{ fontSize: 96, fontWeight: 900, color: "#facc15", lineHeight: 1.2, textShadow: "0 10px 36px rgba(0,0,0,0.75)" }}>
+            {scene.title}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
+  // 28. ref_28_highlighted_bar: Neon yellow highlight bar behind bold text over speaker (from reel_18, reel_22)
+  if (scene.refId === "ref_28_highlighted_bar") {
+    return (
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 320, fontFamily: FONT_SANS }}>
+        <div style={{ textAlign: "center", transform: `scale(${s1})`, opacity: s1 }}>
+          {scene.subtitle && (
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#ffffff", textShadow: "0 4px 12px rgba(0,0,0,0.85)", marginBottom: 8 }}>
+              {scene.subtitle}
+            </div>
+          )}
+          <div
+            style={{
+              display: "inline-block",
+              background: "#eab308",
+              color: "#09090b",
+              padding: "12px 34px",
+              borderRadius: 12,
+              fontSize: 58,
+              fontWeight: 900,
+              boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+            }}
+          >
+            {scene.title}
+          </div>
+        </div>
+        <SceneTransition type={scene.transition} />
+      </AbsoluteFill>
+    );
+  }
+
   // 9 & 10. ref_09_speaker_only / ref_10_cta
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 72, fontFamily: FONT_SANS }}>
